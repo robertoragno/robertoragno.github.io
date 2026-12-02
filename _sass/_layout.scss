@@ -10,7 +10,12 @@ body {
   // html:has(#chronology-field) body rule in _chronology.scss. It sets the
   // scene where content is sparse; on dense text/list pages (CV,
   // publications, projects) it competed with reading, so this stays plain.
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   line-height: 1.7;
 
   h1,

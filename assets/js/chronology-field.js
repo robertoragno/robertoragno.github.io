@@ -14,9 +14,9 @@
  * never blocks clicks.
  */
 (function () {
-  const canvas = document.getElementById('chronology-field');
+  const canvas = document.getElementById("chronology-field");
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
 
   const SPEED = 0.36; // drift/breathe speed
   const FILL_A = 0.08;
@@ -50,7 +50,7 @@
   // Accent colour is read from the active theme and re-read on theme toggle.
   let accent = { r: 220, g: 53, b: 34 };
   function readAccent() {
-    const v = getComputedStyle(document.documentElement).getPropertyValue('--global-theme-color').trim();
+    const v = getComputedStyle(document.documentElement).getPropertyValue("--global-theme-color").trim();
     const m = v.match(/^#?([0-9a-f]{6})$/i);
     if (m) {
       const n = parseInt(m[1], 16);
@@ -60,10 +60,12 @@
   readAccent();
   new MutationObserver(readAccent).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-theme'],
+    attributeFilter: ["data-theme"],
   });
 
-  let W = 0, H = 0, dpr = 1;
+  let W = 0,
+    H = 0,
+    dpr = 1;
   // target = raw pointer x; mouse = smoothed pointer that eases toward it
   const target = { x: -1, active: false };
   const mouse = { x: -1, infl: 0 };
@@ -106,10 +108,7 @@
   // three octaves drifting at different rates so the roughness wanders
   // with the modes instead of shimmering; returns -1..1
   function jitter(x, t) {
-    const n =
-      0.5 * vnoise(x * 31 + t * 0.35, true) +
-      0.32 * vnoise(x * 67 - t * 0.22, true) +
-      0.18 * vnoise(x * 121 + t * 0.14, false);
+    const n = 0.5 * vnoise(x * 31 + t * 0.35, true) + 0.32 * vnoise(x * 67 - t * 0.22, true) + 0.18 * vnoise(x * 121 + t * 0.14, false);
     return (n - 0.5) * 2;
   }
 
@@ -185,7 +184,7 @@
     if (running && !reduce.matches) raf = requestAnimationFrame(draw);
   }
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let running = false;
   let raf = null;
   let t0 = performance.now();
@@ -201,24 +200,24 @@
     cancelAnimationFrame(raf);
   }
 
-  window.addEventListener('pointermove', (e) => {
+  window.addEventListener("pointermove", (e) => {
     target.x = e.clientX - canvas.getBoundingClientRect().left;
     target.active = true;
   });
-  window.addEventListener('pointerleave', () => (target.active = false));
-  window.addEventListener('scroll', readScroll, { passive: true });
-  window.addEventListener('resize', () => {
+  window.addEventListener("pointerleave", () => (target.active = false));
+  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("resize", () => {
     resize();
     readScroll();
     if (reduce.matches || !running) draw(performance.now());
   });
 
-  document.addEventListener('visibilitychange', () => {
+  document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
     else start();
   });
 
-  reduce.addEventListener('change', () => {
+  reduce.addEventListener("change", () => {
     if (reduce.matches) {
       stop();
       draw(performance.now());

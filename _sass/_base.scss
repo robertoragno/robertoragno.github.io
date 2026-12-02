@@ -25,23 +25,29 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-optical-sizing: auto;
 }
 
 // About page display typography
 .post-title {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
   font-weight: 300;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  font-variation-settings: 'opsz' 72, 'WONK' 1;
+  font-variation-settings:
+    "opsz" 72,
+    "WONK" 1;
   margin-bottom: 0.5rem;
 }
 
 .post-header .desc {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -366,7 +372,9 @@ ul.task-list input[type="checkbox"] {
     background-color: var(--global-text-color);
     border-radius: 1px;
     margin-bottom: 4px;
-    transition: transform 0.2s, opacity 0.2s;
+    transition:
+      transform 0.2s,
+      opacity 0.2s;
   }
 
   .top-bar {
@@ -890,7 +898,11 @@ html.transition,
 html.transition *,
 html.transition *:before,
 html.transition *:after {
-  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, fill 300ms ease !important;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    fill 300ms ease !important;
   transition-delay: 0 !important;
 }
 

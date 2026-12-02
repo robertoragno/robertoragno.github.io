@@ -15,8 +15,7 @@ html:has(#chronology-field) {
     // Faint graph-paper lattice, home-only: the sparse intro content gives it
     // room to breathe and sets the "plotted figure" scene. Major line every
     // 5th. Fixed like real paper: the figure scrolls, the ruling stays put.
-    background-image:
-      repeating-linear-gradient(to right, var(--global-graph-line-major) 0 1px, transparent 1px $grid-major),
+    background-image: repeating-linear-gradient(to right, var(--global-graph-line-major) 0 1px, transparent 1px $grid-major),
       repeating-linear-gradient(to bottom, var(--global-graph-line-major) 0 1px, transparent 1px $grid-major),
       repeating-linear-gradient(to right, var(--global-graph-line) 0 1px, transparent 1px $grid-cell),
       repeating-linear-gradient(to bottom, var(--global-graph-line) 0 1px, transparent 1px $grid-cell);
@@ -68,7 +67,7 @@ $axis-end-inset: clamp(1.5rem, 6vw, 5rem);
 
   // minor ticks, one on every vertical grid line
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -102,7 +101,7 @@ $axis-end-inset: clamp(1.5rem, 6vw, 5rem);
 
   // major ticks, one on every major grid line, longer and darker
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -146,7 +145,7 @@ $axis-end-inset: clamp(1.5rem, 6vw, 5rem);
 }
 
 // On dark backgrounds a multiply grain vanishes; screen keeps a faint tooth.
-html[data-theme='dark'] #chronology-grain {
+html[data-theme="dark"] #chronology-grain {
   mix-blend-mode: screen;
   opacity: 0.05;
 }
