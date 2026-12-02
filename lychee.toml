@@ -1,0 +1,4 @@
+# Loaded automatically by lychee; CLI --exclude-path in the workflow may override, so list all here.
+exclude_path = ["README.md", "CUSTOMIZE.md", "FAQ.md", "INSTALL.md", "CONTRIBUTING.md", "_pages/404.md", "_pages/blog.md", "_posts/2018-12-22-distill.md"]
+max_retries = 3
+timeout = 30
